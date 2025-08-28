@@ -1,0 +1,131 @@
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Preferred Room Layout
+              </label>
+              <select 
+                name="roomLayout"
+                value={formData.roomLayout}
+                onChange={handleInputChange}
+                className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              >
+                <option value="">Select layout</option>
+                <option value="theater">Theater Style</option>
+                <option value="classroom">Classroom</option>
+                <option value="boardroom">Boardroom</option>
+                <option value="u-shape">U-Shape</option>
+                <option value="banquet">Banquet Rounds</option>
+                <option value="cocktail">Cocktail Reception</option>
+              </select>
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Expected Number of Attendees
+              </label>
+              <input
+                type="number"
+                name="attendees"
+                value={formData.attendees}
+                onChange={handleInputChange}
+                placeholder="Enter number of attendees"
+                className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+          </div>
+
+          {/* Menu Section */}
+          <div className="bg-gray-50 p-4 rounded-lg">
+            <h3 className="text-lg font-semibold text-gray-800 mb-3">Menu Options</h3>
+            
+            <div className="mb-4">
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                How would you like to provide your menu?
+              </label>
+              <div className="flex gap-4">
+                <label className="flex items-center">
+                  <input
+                    type="radio"
+                    name="menuOption"
+                    value="upload"
+                    checked={formData.menuOption === 'upload'}
+                    onChange={handleInputChange}
+                    className="mr-2"
+                  />
+                  Upload Menu File
+                </label>
+                <label className="flex items-center">
+                  <input
+                    type="radio"
+                    name="menuOption"
+                    value="link"
+                    checked={formData.menuOption === 'link'}
+                    onChange={handleInputChange}
+                    className="mr-2"
+                  />
+                  Provide Menu Link
+                </label>
+                <label className="flex items-center">
+                  <input
+                    type="radio"
+                    name="menuOption"
+                    value="none"
+                    checked={formData.menuOption === 'none'}
+                    onChange={handleInputChange}
+                    className="mr-2"
+                  />
+                  No Menu Required
+                </label>
+              </div>
+            </div>
+
+            {formData.menuOption === 'upload' && (
+              <div className="mb-4">
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Upload Menu File (PDF, DOC, or Image)
+                </label>
+                <input
+                  type="file"
+                  name="menuFile"
+                  accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                  onChange={handleFileChange}
+                  className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
+                {formData.menuFile && (
+                  <p className="text-sm text-green-600 mt-1">
+                    File selected: {formData.menuFile.name}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {formData.menuOption === 'link' && (
+              <div className="mb-4">
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Menu Website Link
+                </label>
+                <input
+                  type="url"
+                  name="menuLink"
+                  value={formData.menuLink}
+                  onChange={handleInputChange}
+                  placeholder="https://example.com/menu"
+                  className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
+              </div>
+            )}
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Menu Notes or Special Requests
+              </label>
+              <textarea
+                name="menuNotes"
+                value={formData.menuNotes}
+                onChange={handleInputChange}
+                placeholder="Any dietary requirements, preferences, or special menu requests..."
+                rows={3}
+                className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+              />
+            </div>
+          </div>
